@@ -1,0 +1,90 @@
+.product-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 1rem;
+  padding: 1rem;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  width: 18rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background-color: white;
+  transition: all 0.2s ease-in-out;
+}
+
+.product-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+}
+
+.product-card__image {
+  width: 100%;
+  height: 10rem;
+  object-fit: cover;
+  border-radius: 0.75rem;
+}
+
+.product-card__name {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin: 0;
+  color: #1f2937;
+}
+
+.product-card__price {
+  color: #6b7280;
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.product-card__toggle-btn {
+  padding: 0.5rem;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  transition: all 0.2s ease-in-out;
+  border: none;
+  cursor: pointer;
+}
+
+.product-card__toggle-btn {
+  background-color: #2563eb;
+  color: white;
+}
+
+.product-card__toggle-btn:hover {
+  background-color: #1d4ed8;
+}
+
+.product-card__toggle-btn--added {
+  background-color: #16a34a;
+}
+
+.product-card__toggle-btn--added:hover {
+  background-color: #15803d;
+}
+
+.product-card__counter {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.product-card__counter-btn {
+  padding: 0.25rem 0.75rem;
+  background-color: #f3f4f6;
+  border-radius: 0.75rem;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.product-card__counter-btn:hover {
+  background-color: #e5e7eb;
+}
+
+.product-card__count {
+  font-weight: 600;
+  min-width: 2rem;
+  text-align: center;
+}

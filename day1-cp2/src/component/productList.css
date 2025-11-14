@@ -1,0 +1,28 @@
+.product-list {
+  min-height: 100vh;
+  background-color: #f3f4f6;
+  padding: 2.5rem;
+}
+
+.product-list__title {
+  font-size: 1.875rem;
+  font-weight: bold;
+  margin-bottom: 1.5rem;
+  color: #1f2937;
+  text-align: center;
+}
+
+.product-list__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  justify-items: center;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .product-list__grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
