@@ -9,7 +9,7 @@ interface SearchInputProps {
 const SearchInput: React.FC<SearchInputProps> = ({
   value,
   onChange,
-  placeholder = "Masukkan nama kota...",
+  placeholder = "Cari kota (Jakarta, Bandung, Surabaya, etc)...",
 }) => {
   const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     onChange(e.target.value);

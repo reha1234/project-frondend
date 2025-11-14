@@ -1,35 +1,41 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React from "react";
+import { useProductSearch } from "./hooks/useProduct";
+import { useDebounce } from "./hooks/usedebounce";
+import { SearchInput } from "./component/searchInput";
+import { ProductList } from "./component/productList";
+import "./App.css";
 
-function App() {
-  const [count, setCount] = useState(0)
+const App: React.FC = () => {
+  const { query, products, loading, error, setQuery } = useProductSearch();
+  const debouncedQuery = useDebounce(query, 500);
+
+  // Set query → otomatis memicu pencarian dalam hook
+  const handleSearchChange = (value: string) => {
+    setQuery(value);
+  };
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    <div className="app">
+      <header className="app-header">
+        <h1>Product Search</h1>
+        <p>Find your favorite products</p>
+      </header>
 
-export default App
+      <main className="app-main">
+        <div className="search-section">
+          <SearchInput
+            value={query}
+            onChange={handleSearchChange}
+            placeholder="Search for products, categories, brands..."
+          />
+        </div>
+
+        {error && <div className="error-message">{error}</div>}
+
+        <ProductList products={products} loading={loading} query={query} />
+      </main>
+    </div>
+  );
+};
+
+export default App;

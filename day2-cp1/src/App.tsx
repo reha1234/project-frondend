@@ -1,45 +1,53 @@
 import React, { useState, useEffect } from "react";
-import SearchInput from "./components/SearchInput";
-import WeatherCard from "./components/WeatherCard";
-import { useDebounce } from "./hooks/useDebounce";
-import { weatherApi } from "./services/weatherApi";
-import { WeatherState } from "./types/weather";
+import SearchInput from "./component/searchInput";
+import WeatherCard from "./component/weatherCard";
+import { dummyWeatherData } from "./data/dummyData";
+import type { WeatherData } from "./data/dummyData";
 import "./App.css";
 
 const App: React.FC = () => {
   const [city, setCity] = useState<string>("");
-  const [weatherState, setWeatherState] = useState<WeatherState>({
-    data: null,
-    loading: false,
-    error: null,
-  });
+  const [weatherData, setWeatherData] = useState<WeatherData | null>(null);
+  const [loading, setLoading] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const debouncedCity = useDebounce(city, 500); // Debounce 500ms
-
-  // Fetch weather data ketika debouncedCity berubah
+  // API call dengan setTimeout
   useEffect(() => {
-    const fetchWeather = async () => {
-      if (!debouncedCity.trim()) {
-        setWeatherState({ data: null, loading: false, error: null });
-        return;
-      }
+    if (!city.trim()) {
+      setWeatherData(null);
+      setError(null);
+      return;
+    }
 
-      setWeatherState((prev) => ({ ...prev, loading: true, error: null }));
+    setLoading(true);
+    setError(null);
 
+    // Simulasi delay network
+    const timer = setTimeout(() => {
       try {
-        const data = await weatherApi.getWeatherByCity(debouncedCity);
-        setWeatherState({ data, loading: false, error: null });
-      } catch (error: any) {
-        setWeatherState({
-          data: null,
-          loading: false,
-          error: error.response?.data?.message || "Kota tidak ditemukan",
-        });
-      }
-    };
+        const foundCity = dummyWeatherData.find((data) =>
+          data.name.toLowerCase().includes(city.toLowerCase())
+        );
 
-    fetchWeather();
-  }, [debouncedCity]);
+        if (foundCity) {
+          setWeatherData(foundCity);
+          setError(null);
+        } else {
+          setWeatherData(null);
+          setError(
+            `Kota "${city}" tidak ditemukan. Coba Jakarta, Bandung, Surabaya, Yogyakarta, atau Bali.`
+          );
+        }
+      } catch {
+        setWeatherData(null);
+        setError("Terjadi kesalahan saat memuat data");
+      } finally {
+        setLoading(false);
+      }
+    }, 800); // Simulasi loading 800ms
+
+    return () => clearTimeout(timer);
+  }, [city]);
 
   const handleCityChange = (value: string) => {
     setCity(value);
@@ -48,41 +56,47 @@ const App: React.FC = () => {
   return (
     <div className="app">
       <div className="app__container">
-        <h1 className="app__title">Weather App</h1>
+        <h1 className="app__title">🌤️ Weather App</h1>
+        <p className="app__subtitle">Cek cuaca dengan mudah</p>
 
         <div className="app__search">
           <SearchInput
             value={city}
             onChange={handleCityChange}
-            placeholder="Cari kota..."
+            placeholder="Cari kota (Jakarta, Bandung, Surabaya, etc)..."
           />
         </div>
 
         <div className="app__content">
-          {weatherState.loading && (
-            <div className="loading">Memuat data cuaca...</div>
+          {loading && (
+            <div className="loading">
+              <div className="loading-spinner"></div>
+              <p>Mencari data cuaca...</p>
+            </div>
           )}
 
-          {weatherState.error && (
-            <div className="error">Error: {weatherState.error}</div>
-          )}
+          {error && !loading && <div className="error">⚠️ {error}</div>}
 
-          {weatherState.data && !weatherState.loading && (
-            <WeatherCard weatherData={weatherState.data} />
-          )}
+          {weatherData && !loading && <WeatherCard weatherData={weatherData} />}
 
-          {!weatherState.data &&
-            !weatherState.loading &&
-            !weatherState.error &&
-            city && (
-              <div className="empty-state">
-                Ketik nama kota untuk melihat cuaca
-              </div>
-            )}
+          {!weatherData && !loading && !error && city && (
+            <div className="empty-state">
+              🔍 Ketik nama kota untuk melihat cuaca
+            </div>
+          )}
 
           {!city && (
-            <div className="empty-state">
-              Masukkan nama kota di atas untuk memulai
+            <div className="initial-state">
+              <div className="cities-list">
+                <h3>Kota yang tersedia:</h3>
+                <ul>
+                  {dummyWeatherData.map((city) => (
+                    <li key={city.id} onClick={() => setCity(city.name)}>
+                      {city.name}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           )}
         </div>
