@@ -5,11 +5,11 @@ export default function PostDetail() {
 
   return (
     <div>
-      <h2 className="text-2xl font-title font-semibold mb-4">
-        Post Detail #{id}
-      </h2>
-      <p className="text-gray-700">
-        Ini adalah halaman detail untuk post dengan ID <strong>{id}</strong>.
+      <h2 className="text-3xl font-bold mb-4">Post Detail #{id}</h2>
+
+      <p className="text-gray-700 leading-relaxed">
+        Ini adalah halaman detail dari post dengan ID {id}. Kamu bisa
+        menambahkan konten, gambar, atau markdown sesuai kebutuhan.
       </p>
     </div>
   );
